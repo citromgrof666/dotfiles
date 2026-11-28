@@ -1,0 +1,59 @@
+return {
+  "folke/which-key.nvim",
+  event = "VeryLazy",
+  dependencies = {
+    "echasnovski/mini.icons",
+    "nvim-tree/nvim-web-devicons",
+  },
+  init = function()
+    vim.o.timeout = true
+    vim.o.timeoutlen = 300
+  end,
+  config = function()
+    local wk = require("which-key")
+
+    wk.setup({
+      preset = "classic",
+      plugins = {
+        spelling = {
+          enabled = true,
+          suggestions = 20,
+        },
+        marks = false,
+        registers = false,
+      },
+      win = {
+        border = "single",
+        position = "bottom",
+        margin = { 1, 0, 1, 0 },
+        padding = { 2, 2, 2, 2 },
+        wo = {
+          winblend = 0,
+        },
+      },
+      layout = {
+        spacing = 3,
+        align = "left",
+      },
+      keys = {
+        scroll_down = "<c-d>",
+        scroll_up = "<c-u>",
+      },
+      -- Strips internal command syntax from the display label
+      format = function(item)
+        local skip = { "<silent>", "<cmd>", "<Cmd>", "<CR>", "call", "lua", "^:", "^ " }
+        for _, s in ipairs(skip) do
+          item.label = item.label:gsub(s, "")
+        end
+        return item
+      end,
+      -- Disables which-key in Telescope prompts
+      filter = function(mapping)
+        return true
+      end,
+      triggers = {
+        { "<auto>", mode = "nixsot" },
+      },
+    })
+  end,
+}
