@@ -71,6 +71,9 @@ wk.add({
 ~~~~~~~~~~~~~~~~~~~~~
 ]]
 local function dap_continue()
+	if vim.bo.filetype == "" then
+		vim.cmd("filetype detect")
+	end
 	require("dap").continue()
 end
 
@@ -102,6 +105,15 @@ wk.add({
 		end,
 		desc = "Toggle Debug UI",
 	},
+	{
+		"<leader>dq",
+		function()
+			require("dap").terminate()
+			require("dapui").close()
+		end,
+		desc = "Quit debugging",
+	},
+
 	{ "<F5>", dap_continue, desc = "Start / Continue" },
 	{ "<leader>dc", dap_continue, desc = "Start / Continue" },
 	{ "<F10>", dap_step_over, desc = "Step Over" },

@@ -131,10 +131,10 @@ return {
 		-- dap.listeners.before.event_terminated["dapui_config"] = function()
 		-- 	dapui.close()
 		-- end
-		dap.listeners.before.event_exited["dapui_config"] = function()
-			dapui.close()
-		end
-
+		-- dap.listeners.before.event_exited["dapui_config"] = function()
+		-- 	dapui.close()
+		-- end
+		--
 		local group = vim.api.nvim_create_augroup("user_dap_persistence", { clear = true })
 
 		vim.api.nvim_create_autocmd("User", {
