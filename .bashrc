@@ -124,10 +124,12 @@ fi
 #
 # source ~/.git-prompt.sh
 
-alias gitb='git rev-parse --abbrev-ref HEAD' # current git branch
+alias gitb='git branch'
 alias gits='git status'
 alias gitd='git diff'
+alias gitc='git checkout'
 
+# alias gitb='git rev-parse --abbrev-ref HEAD' # current git branch
 # PS1=$'\n$( EC=$?; if [ $EC -eq 0 ]; then echo -ne "\[\033[01;32m\][$EC]"; else echo -ne "\[\033[01;31m\][$EC]"; fi)\[\033[01;35m\]$(__git_ps1) \[\033[01;33m\]\w \n \[\033[01;35m\]\$ \[\033[0m\]' #EZ JO LESZ!
 # PS1=$'\n$( EC=$?; if [ $EC -eq 0 ]; then echo -ne "\[\033[01;32m\][$EC] "; else echo -ne "\[\033[01;31m\][$EC] "; fi)\[\033[0;36m\]$(date +%m-%d\ %H:%M:%S)\[\033[01;35m\]$(__git_ps1) \[\033[01;33m\]\w \n \[\033[01;35m\]\$ \[\033[0m\]' #EZ JO LESZ!
 
