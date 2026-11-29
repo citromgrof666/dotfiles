@@ -629,6 +629,28 @@ wk.add({
 local ok_cmp, cmp = pcall(require, "cmp")
 
 if ok_cmp then
+	vim.g.cmp_enabled = true
+
+	local function toggle_completion()
+		vim.g.cmp_enabled = not vim.g.cmp_enabled
+		cmp.setup({
+			enabled = function()
+				return vim.g.cmp_enabled
+			end,
+		})
+		if not vim.g.cmp_enabled and cmp.visible() then
+			cmp.close()
+		end
+		vim.notify("Completion " .. (vim.g.cmp_enabled and "enabled" or "disabled"), vim.log.levels.INFO)
+	end
+	wk.add({
+		{
+			"<leader>c",
+			toggle_completion,
+			desc = "Toggle Completion",
+		},
+	})
+
 	wk.add({
 		mode = { "i", "s" },
 		{
