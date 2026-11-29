@@ -121,16 +121,25 @@ fi
 # \[\033[01;36;49m\]\$(: !\! )\[\033[00;00;00m\] '
 #
 #
+#
+# source ~/.git-prompt.sh
 
-PS1=$'\n$( EC=$?; if [ $EC -eq 0 ]; then echo -ne "\[\033[01;32m\]Exit:$EC "; else echo -ne "\[\033[01;31m\]Exit:$EC "; fi)\[\033[0;36m\]$(date +%m-%d\ %H:%M:%S) \[\033[01;33m\]\w \n\[\033[01;35m\]\$ \[\033[0m\]'
+alias gitb='git rev-parse --abbrev-ref HEAD' # current git branch
+alias gits='git status'
+alias gitd='git diff'
+
+# PS1=$'\n$( EC=$?; if [ $EC -eq 0 ]; then echo -ne "\[\033[01;32m\][$EC]"; else echo -ne "\[\033[01;31m\][$EC]"; fi)\[\033[01;35m\]$(__git_ps1) \[\033[01;33m\]\w \n \[\033[01;35m\]\$ \[\033[0m\]' #EZ JO LESZ!
+# PS1=$'\n$( EC=$?; if [ $EC -eq 0 ]; then echo -ne "\[\033[01;32m\][$EC] "; else echo -ne "\[\033[01;31m\][$EC] "; fi)\[\033[0;36m\]$(date +%m-%d\ %H:%M:%S)\[\033[01;35m\]$(__git_ps1) \[\033[01;33m\]\w \n \[\033[01;35m\]\$ \[\033[0m\]' #EZ JO LESZ!
+
+#PS1=$'\n$( EC=$?; if [ $EC -eq 0 ]; then echo -ne "\[\033[01;32m\]Exit:$EC "; else echo -ne "\[\033[01;31m\]Exit:$EC "; fi)\[\033[0;36m\]$(date +%m-%d\ %H:%M:%S) \[\033[01;33m\]\w \n\[\033[01;35m\]\$ \[\033[0m\]' #EZ VOLT AZ EREDETI, NINCS BENNE BRANCH
+# source ~/.fancy-prompt.sh
+# source ~/.fancy-prompt2.sh
+source ~/.fancy-prompt3.sh
 
 export PATH="$PATH:/opt/nvim-linux-x86_64/bin"
 export PATH="/usr/local/bin/:$PATH"
 export PATH="$PATH:/usr/bin/shfmt"
 export PATH="$PATH:."
-
-alias gits='git status'
-alias gitd='git diff'
 
 #export DISPLAY=$(grep nameserver /etc/resolv.conf | awk '{print $2}'):0
 export DISPLAY=':0'
