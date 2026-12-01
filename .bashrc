@@ -97,6 +97,8 @@ fi
 # ~/.bash_aliases, instead of adding them here directly.
 # See /usr/share/doc/bash-doc/examples in the bash-doc package.
 
+# Prevent Python's venv activate script from modifying PS1 on its own
+export VIRTUAL_ENV_DISABLE_PROMPT=1
 alias python='python3'
 alias pip='pip3'
 

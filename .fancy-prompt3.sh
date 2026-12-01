@@ -2,6 +2,9 @@
 # SOURCE: https://github.com/pombadev/fancy-linux-prompt
 # I slightly modified it to my own preference
 
+# Prevent Python's venv activate script from modifying PS1 on its own
+export VIRTUAL_ENV_DISABLE_PROMPT=1
+
 __powerline() {
     if [[ -z ${__POWERLINE_COLORS_LOADED+6769420} ]]; then
         readonly __POWERLINE_COLORS_LOADED=1
@@ -12,7 +15,7 @@ __powerline() {
         readonly GIT_NEED_PUSH_SYMBOL='⇡'
         readonly PS_SYMBOL='🐧'
 
-        # Solarized colorscheme
+        # Solarized & custom 256-color palette
         readonly BG_BASE00="\\[$(tput setab 11)\\]"
         readonly BG_BASE01="\\[$(tput setab 10)\\]"
         readonly BG_BASE02="\\[$(tput setab 0)\\]"
@@ -25,6 +28,7 @@ __powerline() {
         readonly BG_DEEP_COBALT='\[\e[48;5;24m\]'
         readonly BG_ROYAL_BLUE='\[\e[48;5;26m\]'
         readonly BG_DARK_PLUM='\[\e[48;5;54m\]'
+        readonly BG_DARK_TEAL='\[\e[48;5;23m\]'
         readonly BG_COLOR1='\[\e[48;5;240m\]'
         readonly BG_COLOR2='\[\e[48;5;238m\]'
         readonly BG_COLOR3='\[\e[48;5;238m\]'
@@ -59,6 +63,7 @@ __powerline() {
         readonly FG_DEEP_COBALT='\[\e[38;5;24m\]'
         readonly FG_ROYAL_BLUE='\[\e[38;5;26m\]'
         readonly FG_DARK_PLUM='\[\e[38;5;54m\]'
+        readonly FG_DARK_TEAL='\[\e[38;5;23m\]'
         readonly FG_COLOR1='\[\e[38;5;250m\]'
         readonly FG_COLOR2='\[\e[38;5;240m\]'
         readonly FG_COLOR3='\[\e[38;5;250m\]'
@@ -177,12 +182,32 @@ __powerline() {
             prev_fg="$fg_git"
         fi
 
-        # 3. cwd
+        # 3. python venv (only when a virtualenv is active)
+        if [ -n "$VIRTUAL_ENV" ]; then
+            local venv_name="${VIRTUAL_ENV##*/}"
+
+            local bg_venv='\[\e[48;5;61m\]'
+            local fg_venv='\[\e[38;5;61m\]'
+
+            # Optional: if your venv folder is generically named ".venv" or "venv",
+            # uncomment the next 3 lines to display the parent project folder name instead:
+            # if [[ "$venv_name" == ".venv" || "$venv_name" == "venv" ]]; then
+            #     venv_name="$(basename "$(dirname "$VIRTUAL_ENV")")"
+            # fi
+
+            PS1+="${bg_venv}${prev_fg}${RESET}${bg_venv}${FG_BASE3}"
+            PS1+=" ${venv_name} "
+            PS1+="${RESET}"
+
+            prev_fg="$fg_venv"
+        fi
+
+        # 4. cwd
         PS1+="${BG_DARK_PLUM}${prev_fg}${RESET}${BG_DARK_PLUM}${FG_BASE3}"
         PS1+=' \w '
         PS1+="${RESET}${FG_DARK_PLUM}${RESET}"
 
-        # 4. second line prompt symbol
+        # 5. second line prompt symbol
         PS1+="\n ${FG_MAGENTA}${BOLD}"
         local second_line_prompt_symbol
         if [ "$UID" -eq 0 ]; then
